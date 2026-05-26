@@ -98,8 +98,6 @@ public class ConexionAPI {
     }
 
     private double extraerValor(String json, String clave) {
-        // Primero buscamos dentro del bloque "current":{...} para evitar
-        // encontrar la misma clave en "current_units" que tiene texto, no números
         int bloqueInicio = json.indexOf("\"current\":{");
         String zona = (bloqueInicio != -1) ? json.substring(bloqueInicio) : json;
 
@@ -107,7 +105,6 @@ public class ConexionAPI {
         if (inicio == -1) return 0.0;
         inicio += clave.length();
 
-        // Saltar espacios si los hay
         while (inicio < zona.length() && zona.charAt(inicio) == ' ') inicio++;
 
         int fin = inicio;
